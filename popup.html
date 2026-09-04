@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consent Lens</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="mark" aria-hidden="true">◌</div>
+        <div>
+          <p class="eyebrow">Consent Lens</p>
+          <h1>Read the fine print without losing the context.</h1>
+        </div>
+      </header>
+
+      <section id="ready-state" class="ready-state" aria-labelledby="ready-title">
+        <h2 id="ready-title">Analyze this policy</h2>
+        <p>Consent Lens reads only the active page, locally in your browser. It does not send the policy, URL, or browsing history anywhere.</p>
+        <button id="analyze" class="primary" type="button">Map this page</button>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section id="results" hidden aria-live="polite">
+        <div class="document-header">
+          <p class="eyebrow">Active document</p>
+          <h2 id="document-title"></h2>
+          <p id="document-meta" class="muted"></p>
+        </div>
+
+        <section class="section" aria-labelledby="attention-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Attention first</p>
+              <h2 id="attention-title">Passages worth reading closely</h2>
+            </div>
+            <p class="badge">Source-backed</p>
+          </div>
+          <p class="section-intro">These are reading prompts, not verdicts. Open each passage before deciding.</p>
+          <div id="findings" class="findings"></div>
+        </section>
+
+        <section class="section" aria-labelledby="data-map-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Data map</p>
+              <h2 id="data-map-title">What the document mentions</h2>
+            </div>
+          </div>
+          <div id="data-map" class="data-map"></div>
+        </section>
+
+        <section class="method" aria-labelledby="method-title">
+          <h2 id="method-title">How to use this</h2>
+          <ol>
+            <li>Use the map to choose what matters to you.</li>
+            <li>Open the exact policy language.</li>
+            <li>Check account type, country, exceptions, and opt-outs.</li>
+          </ol>
+        </section>
+
+        <button id="analyze-again" class="secondary" type="button">Analyze again</button>
+      </section>
+
+      <footer>Local prototype. It reports document language, not a company’s real-world behavior or legal advice.</footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
