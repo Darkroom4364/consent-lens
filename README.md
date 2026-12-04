@@ -11,7 +11,7 @@ Everything runs locally in your browser. The policy, URL, and browsing history a
 
 Each item links back to the policy passage it came from.
 
-## Install
+## Install (should work on any chromium based browser)
 
 1. Clone this repository.
 2. Open `chrome://extensions` and enable **Developer mode**.
