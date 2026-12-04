@@ -210,13 +210,10 @@ function classifyDataLanguage(text) {
   let sawExplicitLimitation = false;
 
   for (const [status, expression] of ACTION_PATTERNS) {
-    const match = expression.exec(text);
-    if (!match) continue;
-    if (isNegatedAt(text, match.index)) {
+    for (const match of allMatches(text, expression)) {
+      if (!isNegatedAt(text, match.index)) return status;
       sawExplicitLimitation = true;
-      continue;
     }
-    return status;
   }
 
   return sawExplicitLimitation ? "explicitly_not_collected" : null;
@@ -224,8 +221,10 @@ function classifyDataLanguage(text) {
 
 function findClause(blocks, rule) {
   for (const block of blocks) {
-    const match = rule.match?.(block.text) ?? rule.expression?.exec(block.text);
-    if (!match || isNegatedAt(block.text, match.index)) continue;
+    const matches = rule.match
+      ? [rule.match(block.text)].filter(Boolean)
+      : allMatches(block.text, rule.expression);
+    if (!Array.from(matches).some((match) => !isNegatedAt(block.text, match.index))) continue;
 
     return {
       id: rule.id,
@@ -248,6 +247,14 @@ function findModelTraining(text) {
 function findDataRights(text) {
   const rights = text.match(/\b(?:access|delete|deletion|erase|erasure|correct|correction|portability|export|opt out|opt-out|object)\b/gi) ?? [];
   return rights.length >= 2 ? { index: text.search(/\b(?:access|delete|deletion|erase|erasure|correct|correction|portability|export|opt out|opt-out|object)\b/i) } : null;
+}
+
+function* allMatches(text, expression) {
+  const global = new RegExp(expression.source, "gi");
+  for (let match = global.exec(text); match; match = global.exec(text)) {
+    yield match;
+    global.lastIndex = match.index + 1;
+  }
 }
 
 function evidenceFor(block) {
