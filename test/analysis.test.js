@@ -122,3 +122,11 @@ test("only classifies data language in the sentence that names the category", ()
   assert.equal(dataItem(analysis, "tracking").status, "collected");
   assert.equal(dataItem(analysis, "location").status, "not_mentioned");
 });
+
+test("checks every action mention, not only the first negated one", () => {
+  const analysis = analyzePolicy({
+    blocks: ["We do not sell your data to brokers. We sell personal data to advertising partners."]
+  });
+
+  assert.ok(finding(analysis, "data-sale"));
+});
