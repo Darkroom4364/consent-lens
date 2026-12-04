@@ -101,3 +101,16 @@ test("keeps extension permissions limited to the active user-selected tab", () =
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.action.default_popup, "popup.html");
 });
+
+test("recognizes common negation forms", () => {
+  for (const text of [
+    "Your precise location will not be shared with anyone.",
+    "We won't share your precise location with anyone.",
+    "We neither sell nor share your precise location with anyone."
+  ]) {
+    assert.equal(dataItem(analyzePolicy({ blocks: [text] }), "location").status, "explicitly_not_collected", text);
+  }
+
+  const notOnly = analyzePolicy({ blocks: ["We not only collect but also share your precise location."] });
+  assert.equal(dataItem(notOnly, "location").status, "shared");
+});
