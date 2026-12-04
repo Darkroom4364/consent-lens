@@ -189,10 +189,11 @@ function analyzeCategory(blocks, category) {
   };
 
   for (const block of blocks) {
-    const termMatch = termExpression.exec(block.text);
-    if (!termMatch) continue;
-
-    const status = classifyDataLanguage(block.text);
+    const status = block.text
+      .split(/(?<=[.!?;])\s+/)
+      .filter((sentence) => termExpression.test(sentence))
+      .map(classifyDataLanguage)
+      .reduce((top, next) => (next && STATUS_RANK[next] > STATUS_RANK[top ?? "not_mentioned"] ? next : top), null);
     if (!status || STATUS_RANK[status] <= STATUS_RANK[best.status]) continue;
 
     best = {

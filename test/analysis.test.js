@@ -101,3 +101,12 @@ test("keeps extension permissions limited to the active user-selected tab", () =
   assert.equal(manifest.host_permissions, undefined);
   assert.equal(manifest.action.default_popup, "popup.html");
 });
+
+test("only classifies data language in the sentence that names the category", () => {
+  const analysis = analyzePolicy({
+    blocks: ["We use cookies to keep you signed in. Our office location is in Zurich."]
+  });
+
+  assert.equal(dataItem(analysis, "tracking").status, "collected");
+  assert.equal(dataItem(analysis, "location").status, "not_mentioned");
+});
