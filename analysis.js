@@ -267,7 +267,7 @@ function escapeRegExp(value) {
 
 function isNegatedAt(text, index) {
   const before = text.slice(Math.max(0, index - 64), index);
-  return /\b(?:do not|don't|does not|doesn't|never|no)\b[^.]{0,32}$/i.test(before);
+  return /(?:\b(?:not(?! only)|never|no|neither|nor)\b|n't\b)[^.]{0,32}$/i.test(before);
 }
 
 function normalizeWhitespace(value) {
